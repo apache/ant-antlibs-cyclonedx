@@ -9,7 +9,7 @@ project:
     download_page: https://ant.apache.org/antlibs/bindownload.cgi
     bug_database: https://issues.apache.org/bugzilla/buglist.cgi?product=Ant
     mailing_lists: https://ant.apache.org/mail.html
-    security_contact: https://ant.apache.org/security.html
+    security_contact: security@apache.org
 github:
   description: Provides support for the creation of CycloneDX SBOMs via Ant.
   homepage: https://ant.apache.org/antlibs/cyclonedx/
