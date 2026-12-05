@@ -51,10 +51,9 @@
       Updated cyclonedx-java-core library dependency to 13.5.0.
     </action>
     <action type="fix" githubPr="5" breaks-bwc="true">
-      When a project includes multiple versions of the same dependency
-      by using the 'NoConflictManager', now all included versions are
-      present in the SBOM.
-      Previously an arbitrary single version was chosen for the SBOM.
+      Multiple versions of the same dependency are now retained in
+      the generated SBOM. Previously they were collapsed to the
+      latest version.
     </action>
   </release>
 
