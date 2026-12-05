@@ -329,7 +329,7 @@ public class IvyModuleComponentResolver extends ProjectComponent implements Comp
             Set<IvyNode> dependencies = dependencyTree.get(mrid);
             if (dependencies != null) {
                 for (IvyNode n : dependencies) {
-                    if(isEvicted(n)) {
+                    if (isEvicted(n)) {
                         log("the dependency '" + n + "' is evicted and will not be added to the component '" + component.getName() + "'.", Project.MSG_DEBUG);
                         continue;
                     }
@@ -417,7 +417,7 @@ public class IvyModuleComponentResolver extends ProjectComponent implements Comp
                 }
                 ModuleDescriptor depDesc = d.getDescriptor();
                 if (depDesc == null) {
-                    Set<String> includingConfs = getIncludedBecauseOf(d);
+                    Set<String> includingConfs = getIncludedBecauseOf(d).collect(Collectors.toSet());
                     throw new BuildException("the dependency '" + d + "' is included by the configuration(s) " + includingConfs + " but the moduleDescriptor is null");
                 }
 
@@ -503,14 +503,11 @@ public class IvyModuleComponentResolver extends ProjectComponent implements Comp
         if (specialConfigurations.isEmpty()) {
             return false;
         }
-        return node.getRootModuleConfigurationsSet().stream()
-                .filter(this::isConfIncluded)
-                .filter(c -> !node.isEvicted(c))
-                .allMatch(specialConfigurations::contains);
+        return getIncludedBecauseOf(node).allMatch(specialConfigurations::contains);
     }
 
     private boolean isConfIncluded(String c) {
-        if(includeAllConfigurations) {
+        if (includeAllConfigurations) {
             return true;
         }
         return includedConfigurations.contains(c);
@@ -527,8 +524,8 @@ public class IvyModuleComponentResolver extends ProjectComponent implements Comp
      * <br/>- limited to the Set of configurations that are included in the SBOM.
      * <br/>- excluding configurations that evicted the dependency.
      */
-    private Set<String> getIncludedBecauseOf(IvyNode n) {
-        return n.getRootModuleConfigurationsSet().stream().filter(c -> isConfIncluded(c) && !n.isEvicted(c)).collect(Collectors.toSet());
+    private Stream<String> getIncludedBecauseOf(IvyNode n) {
+        return n.getRootModuleConfigurationsSet().stream().filter(c -> isConfIncluded(c) && !n.isEvicted(c));
     }
 
     private static String getBomRef(IvyNode n) {
