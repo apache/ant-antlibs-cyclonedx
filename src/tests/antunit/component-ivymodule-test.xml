@@ -444,6 +444,7 @@
             actual="${output}/extendConf.xml"/>
 
     <xmlproperty file="${output}/directConf.xml"/>
+    <!-- expects https://github.com/apache/ant-antlibs-cyclonedx/pull/5
     <au:assertPropertyEquals
             xmlns:au="antlib:org.apache.ant.antunit"
             name="bom.components.component.name"
@@ -452,16 +453,19 @@
             xmlns:au="antlib:org.apache.ant.antunit"
             name="bom.components.component.version"
             value="1.10.16,1.10.16,1.10.17"/>
+    -->
 
     <!-- validate that conf 'c' is marked as external, and that 'b' is not. -->
     <local name="directConf.xml.text"/>
     <loadfile property="directConf.xml.txt" srcfile="${output}/directConf.xml"/>
+    <!-- expects https://github.com/apache/ant-antlibs-cyclonedx/pull/5
     <au:assertTrue xmlns:au="antlib:org.apache.ant.antunit" message="ant@1.10.16 must be marked as external">
       <contains string="${directConf.xml.txt}" substring="bom-ref=&quot;pkg:maven/org.apache.ant/ant@1.10.16?type=jar&quot; isExternal=&quot;true&quot;"/>
     </au:assertTrue>
     <au:assertTrue xmlns:au="antlib:org.apache.ant.antunit" message="ant-launcher@1.10.16 must be marked as external">
       <contains string="${directConf.xml.txt}" substring="bom-ref=&quot;pkg:maven/org.apache.ant/ant-launcher@1.10.16?type=jar&quot; isExternal=&quot;true&quot;"/>
-    </au:assertTrue>
+      </au:assertTrue>
+    -->
     <au:assertTrue xmlns:au="antlib:org.apache.ant.antunit" message="ant@1.10.17 must not be marked as external">
       <contains string="${directConf.xml.txt}" substring="bom-ref=&quot;pkg:maven/org.apache.ant/ant@1.10.17?type=jar&quot;&gt;"/>
     </au:assertTrue>
