@@ -44,14 +44,14 @@
     <ul>
       <li><code>name</code>, <code>group</code>, <code>version</code>,
         <code>decription</code> are directly taken from the Ivy module
-        unless the compoment already specifies it explicitly.</li>
+        unless the component already specifies it explicitly.</li>
       <li><code>license</code> and
         "website"-type <code>externalReference</code> are taken from
         the module's license and homePage if and only if there is no
         corresponding element in this component element.</li>
       <li>Dependencies of the given module that are included because
         of the configurations given by the <code>conf</code> attribute
-        are added to the SBOM by the compomentbom task with data taken
+        are added to the SBOM by the componentbom task with data taken
         from their module descriptors. This includes transitive
         dependencies. The components will have hashes if an Ivy
         retrieve operation has retrieved them and local files are
