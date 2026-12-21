@@ -57,7 +57,7 @@
     <action type="fix" githubPr="5" breaks-bwc="true">
       Multiple versions of the same dependency are now retained in
       the generated SBOM. Previously they were collapsed to the
-      latest version.
+      first version added.
     </action>
   </release>
 
