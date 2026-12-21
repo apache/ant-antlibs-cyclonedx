@@ -1,4 +1,4 @@
-# Apache CyclondeDX Ant Library
+# Apache CycloneDX Ant Library
 
 This is a library of Ant tasks and types providing ways to create
 [CycloneDX](https://cyclonedx.org]) SBOMs for Apache Ant built

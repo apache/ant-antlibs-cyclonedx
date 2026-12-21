@@ -18,7 +18,7 @@
   <head>
     <meta http-equiv="Content-Language" content="en-us"></meta>
     <link rel="stylesheet" type="text/css" href="style.css">
-    <title>Apache CycloneDX Ant Library - 0.1alpha</title>
+    <title>Apache CycloneDX Ant Library - 0.9.0alpha</title>
   </head>
 
   <body>
@@ -42,8 +42,7 @@
     <p>Technically it provides a pretty thin layer on top
       of <a href="https://github.com/CycloneDX/cyclonedx-core-java">CycloneDX
       Core (Java)</a> and can only provide what the libary itself
-      supports. For example this means the task doesn't support
-      CycloneDX 1.7, yet, as the underlying library doesn't.</p>
+      supports.</p>
 
     <p>Right now only a subset of things that can be expressed by a
       CycloneDX SBOM is possible to create with the Ant task of this
@@ -52,8 +51,8 @@
       certainly welcome.</p>
 
     <p>This manual follows the CycloneDX terminology closely, as do
-      the task and types. It can not serve as an introduction to
-      SBOMs, in particular as the authors understanding of the topic
+      the tasks and types. It can not serve as an introduction to
+      SBOMs, in particular as the authors' understanding of the topic
       may be limited or even wrong.</p>
 
     <h2>Tasks and Types provided by this Ant Library</h2>
@@ -90,9 +89,7 @@
 
     <p>The only direct dependency
       is <a href="https://github.com/CycloneDX/cyclonedx-core-java">CycloneDX
-      Core (Java)</a> but this in turn transitively depends on
-      <a href="https://github.com/package-url/packageurl-java">Package
-      URL (purl) for Java</a>. It also depends
+      Core (Java)</a> but this in turn transitively depends
       on <a href="https://github.com/FasterXML/jackson">Jackson</a>
       and <a href="https://github.com/FasterXML/woodstox/">woodstox</a>
       when writing the BOM. It may be possible to avoid the woodstox
